@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ResumeIQ – AI-Powered Resume Analyzer (Prototype)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="side">
+            <div class="logo">Resume<b>IQ</b></div>
+            <nav id="nav"><button data-s="upload" class="on">⇪ Upload</button><button data-s="dash">▤ Dashboard</button><button data-s="gaps">↗ Skill gaps</button><button data-s="prep">◇ Interview prep</button><button data-s="prog">◷ Progress</button></nav>
+        </aside>
+        <div class="content">
+            <div class="bar2">
+                <div class="eyebrow">AI-POWERED CAREER READINESS</div><span class="tag">Prototype · sample data</span></div>
+            <main>
+                <section class="scr on" id="upload">
+                    <h1>Analyze your resume</h1>
+                    <p class="sub">Upload a resume, choose a target role, and see how well you match.</p>
+                    <div class="g2">
+                        <div class="card">
+                            <div class="drop" id="drop">
+                                <div class="big">📄</div><b id="fn">Choose a resume file</b>
+                                <div class="note" id="fh">PDF or DOCX · demo interaction only</div><input id="file" type="file" accept=".pdf,.doc,.docx"></div>
+                            <label for="role">Target role</label><select id="role"><option>Python Developer (Intern)</option><option>Data Analyst (Fresher)</option><option>Web Developer (Intern)</option></select></div>
+                        <div class="card"><label for="jd">Job description</label><textarea id="jd">Python Developer Intern. Requirements: Python, SQL, HTML, Flask, Git, REST APIs. Good communication and problem solving. Preferred: basic knowledge of testing and databases.</textarea>
+                            <div class="note" id="jdn">Auto-filled from the selected role. Edit it or paste a real job posting.</div>
+                            <div style="margin-top:14px"><button class="btn" id="go">Analyze resume →</button> <button class="btn alt" id="rst" type="button">Reset to role template</button></div>
+                        </div>
+                    </div>
+                    <p class="note">Scores are estimates to guide learning. They do not guarantee ATS results, interviews or jobs.</p>
+                </section>
+
+                <section class="scr" id="dash">
+                    <h1>Analysis dashboard</h1>
+                    <p class="sub" id="dsub">Python Developer (Intern) · resume_sample.pdf</p>
+                    <div class="gs">
+                        <div class="card" style="text-align:center">
+                            <h3>Match score</h3>
+                            <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--bg)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="var(--ac)" stroke-width="14" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="125"/></svg><span>68%<small>estimate</small></span></div>
+                        </div>
+                        <div class="card">
+                            <h3>How the score is calculated</h3>
+                            <div class="bar">
+                                <div><span>Skills match (50%)</span><b>3 of 6 · 50</b></div>
+                                <div class="trk"><i style="width:50%"></i></div>
+                            </div>
+                            <div class="bar">
+                                <div><span>Section completeness (20%)</span><b>80</b></div>
+                                <div class="trk"><i style="width:80%"></i></div>
+                            </div>
+                            <div class="bar">
+                                <div><span>Keyword relevance (20%)</span><b>65</b></div>
+                                <div class="trk"><i style="width:65%"></i></div>
+                            </div>
+                            <div class="bar">
+                                <div><span>Formatting and ATS checks (10%)</span><b>85</b></div>
+                                <div class="trk"><i style="width:85%"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="g2">
+                        <div class="card">
+                            <h3>Skills found vs required</h3>
+                            <div class="lab">Matched</div><span class="chip ok">✓ Python</span><span class="chip ok">✓ SQL</span><span class="chip ok">✓ HTML</span>
+                            <div class="lab">Missing</div><span class="chip bad">✕ Flask</span><span class="chip bad">✕ Git</span><span class="chip bad">✕ REST APIs</span></div>
+                        <div class="card">
+                            <h3>Resume feedback</h3>
+                            <div class="fb"><i class="dot" style="background:var(--bad)"></i>No GitHub or portfolio link in contact section</div>
+                            <div class="fb"><i class="dot" style="background:var(--wn)"></i>2 project bullets lack results or numbers</div>
+                            <div class="fb"><i class="dot" style="background:var(--wn)"></i>Summary is generic, tailor it to the role</div>
+                            <div class="fb"><i class="dot" style="background:var(--ok)"></i>Clear headings and consistent formatting</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="scr" id="gaps">
+                    <h1>Skill gap analysis</h1>
+                    <p class="sub">Grouped by how well your resume supports each requirement.</p>
+                    <div class="g3">
+                        <div class="card col">
+                            <h3>Matched <span class="chip ok">2</span></h3>
+                            <div class="item"><b>Python</b><span>Found in Skills and 2 projects</span></div>
+                            <div class="item"><b>HTML</b><span>Found in Skills and 1 project</span></div>
+                        </div>
+                        <div class="card col">
+                            <h3>Needs stronger evidence <span class="chip wn">1</span></h3>
+                            <div class="item"><b>SQL</b><span>Listed in Skills only. Describe where you used it.</span></div>
+                        </div>
+                        <div class="card col">
+                            <h3>Missing <span class="chip bad">3</span></h3>
+                            <div class="item"><b>Flask</b><span>Learn: build a small to-do API</span></div>
+                            <div class="item"><b>Git</b><span>Learn: commit, branch, push a project</span></div>
+                            <div class="item"><b>REST APIs</b><span>Learn: design endpoints, test with Postman</span></div>
+                        </div>
+                    </div>
+                    <p class="note">Learn a skill first, then add it to your resume. Never claim skills you do not have.</p>
+                </section>
+
+                <section class="scr" id="prep">
+                    <h1>Placement preparation</h1>
+                    <p class="sub">Practice questions for Python Developer. Click a question for an answer outline.</p>
+                    <div class="g2">
+                        <div>
+                            <div class="lab">Technical questions</div>
+                            <div class="q"><em>Python</em><b>What is the difference between a list and a tuple?</b>
+                                <p>Outline: mutability, performance, when to use each, one example.</p>
+                            </div>
+                            <div class="q"><em>Flask</em><b>How does Flask handle a route and a request?</b>
+                                <p>Outline: decorators, request object, returning JSON, a short example.</p>
+                            </div>
+                            <div class="q"><em>Git</em><b>Explain the steps of a basic Git workflow.</b>
+                                <p>Outline: clone, branch, commit, push, pull request, merge.</p>
+                            </div>
+                            <div class="q"><em>SQL</em><b>What is the difference between INNER and LEFT JOIN?</b>
+                                <p>Outline: matching rows vs all left rows, small table example.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="lab">HR questions</div>
+                            <div class="q"><em>HR</em><b>Tell me about a project you are proud of.</b>
+                                <p>Outline: problem, your role, tools, result, what you learned.</p>
+                            </div>
+                            <div class="q"><em>HR</em><b>Why do you want this internship?</b>
+                                <p>Outline: link role to your skills and learning goals.</p>
+                            </div>
+                            <div class="card" style="margin-top:14px">
+                                <h3>Revision topics</h3><span class="chip wn">REST basics</span><span class="chip wn">Flask routing</span><span class="chip wn">Git branching</span><span class="chip wn">SQL joins</span></div>
+                        </div>
+                    </div>
+                    <p class="note">Practice material only. Review answers for accuracy.</p>
+                </section>
+
+                <section class="scr" id="prog">
+                    <h1>Progress tracking</h1>
+                    <p class="sub">Mark skills as learned, update your resume, and compare with your previous analysis.</p>
+                    <div class="g2">
+                        <div class="card">
+                            <h3>Learning checklist</h3>
+                            <label class="tk"><input type="checkbox" class="sk"> Flask basics and a mini project</label>
+                            <label class="tk"><input type="checkbox" class="sk"> Git and GitHub workflow</label>
+                            <label class="tk"><input type="checkbox" class="sk"> REST APIs and Postman testing</label>
+                            <div style="margin-top:12px"><button class="btn alt" id="re">Re-upload updated resume</button></div>
+                        </div>
+                        <div class="card">
+                            <h3>Previous vs projected score</h3>
+                            <div class="cmp">
+                                <div><i style="height:68px;background:var(--ac)"></i>68%<br><small style="font-weight:400;color:var(--mu)">Previous</small></div>
+                                <div><i id="nb" style="height:68px;background:var(--ok)"></i><span id="nv">68%</span><br><small style="font-weight:400;color:var(--mu)">After update</small></div>
+                            </div>
+                            <p class="note" id="nt">Mark a skill as learned to see the projected change.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <div class="load" id="ld">
+        <div class="sp"></div><b>Reading resume · extracting skills · matching job…</b></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
