@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>ResumeIQ – AI-Powered Resume Analyzer (Prototype)</title>
+    <title>ResumeIQ – AI-Powered Resume Analyzer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -16,7 +16,7 @@
         </aside>
         <div class="content">
             <div class="bar2">
-                <div class="eyebrow">AI-POWERED CAREER READINESS</div><span class="tag">Prototype · sample data</span></div>
+                <div class="eyebrow">AI-POWERED CAREER READINESS</div><span class="tag">Gemini AI · Resume analysis</span></div>
             <main>
                 <section class="scr on" id="upload">
                     <h1>Analyze your resume</h1>
@@ -25,114 +25,67 @@
                         <div class="card">
                             <div class="drop" id="drop">
                                 <div class="big">📄</div><b id="fn">Choose a resume file</b>
-                                <div class="note" id="fh">PDF or DOCX · demo interaction only</div><input id="file" type="file" accept=".pdf,.doc,.docx"></div>
+                                <div class="note" id="fh">PDF or DOCX · uploaded directly for AI analysis</div><input id="file" type="file" accept=".pdf,.docx"></div>
                             <label for="role">Target role</label><select id="role"><option>Python Developer (Intern)</option><option>Data Analyst (Fresher)</option><option>Web Developer (Intern)</option></select></div>
                         <div class="card"><label for="jd">Job description</label><textarea id="jd">Python Developer Intern. Requirements: Python, SQL, HTML, Flask, Git, REST APIs. Good communication and problem solving. Preferred: basic knowledge of testing and databases.</textarea>
                             <div class="note" id="jdn">Auto-filled from the selected role. Edit it or paste a real job posting.</div>
                             <div style="margin-top:14px"><button class="btn" id="go">Analyze resume →</button> <button class="btn alt" id="rst" type="button">Reset to role template</button></div>
                         </div>
                     </div>
-                    <p class="note">Scores are estimates to guide learning. They do not guarantee ATS results, interviews or jobs.</p>
+                    <p class="note">AI-generated scores are estimates, not guarantees of ATS ranking, interviews or employment. Your resume and job description are sent to Google Gemini for analysis.</p>
                 </section>
 
                 <section class="scr" id="dash">
                     <h1>Analysis dashboard</h1>
-                    <p class="sub" id="dsub">Python Developer (Intern) · resume_sample.pdf</p>
+                    <p class="sub" id="dsub">Your Gemini resume analysis will appear here.</p>
                     <div class="gs">
                         <div class="card" style="text-align:center">
-                            <h3>Match score</h3>
-                            <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--bg)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="var(--ac)" stroke-width="14" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="125"/></svg><span>68%<small>estimate</small></span></div>
+                            <h3>Overall resume score</h3>
+                            <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--bg)" stroke-width="14"/><circle id="overallArc" cx="75" cy="75" r="62" fill="none" stroke="var(--ac)" stroke-width="14" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="390"/></svg><span id="overallScore">—<small>out of 100</small></span></div>
+                            <div class="note" id="overallSummary">Run an analysis to see your score.</div>
                         </div>
                         <div class="card">
-                            <h3>How the score is calculated</h3>
-                            <div class="bar">
-                                <div><span>Skills match (50%)</span><b>3 of 6 · 50</b></div>
-                                <div class="trk"><i style="width:50%"></i></div>
-                            </div>
-                            <div class="bar">
-                                <div><span>Section completeness (20%)</span><b>80</b></div>
-                                <div class="trk"><i style="width:80%"></i></div>
-                            </div>
-                            <div class="bar">
-                                <div><span>Keyword relevance (20%)</span><b>65</b></div>
-                                <div class="trk"><i style="width:65%"></i></div>
-                            </div>
-                            <div class="bar">
-                                <div><span>Formatting and ATS checks (10%)</span><b>85</b></div>
-                                <div class="trk"><i style="width:85%"></i></div>
-                            </div>
+                            <h3>Score breakdown</h3>
+                            <div class="bar"><div><span>Skill match</span><b id="skillScore">—</b></div><div class="trk"><i id="skillBar" style="width:0%"></i></div></div>
+                            <div class="bar"><div><span>Section completeness</span><b id="sectionScore">—</b></div><div class="trk"><i id="sectionBar" style="width:0%"></i></div></div>
+                            <div class="bar"><div><span>Keyword relevance</span><b id="keywordScore">—</b></div><div class="trk"><i id="keywordBar" style="width:0%"></i></div></div>
+                            <div class="bar"><div><span>Formatting and ATS</span><b id="atsScore">—</b></div><div class="trk"><i id="atsBar" style="width:0%"></i></div></div>
                         </div>
                     </div>
                     <div class="g2">
-                        <div class="card">
-                            <h3>Skills found vs required</h3>
-                            <div class="lab">Matched</div><span class="chip ok">✓ Python</span><span class="chip ok">✓ SQL</span><span class="chip ok">✓ HTML</span>
-                            <div class="lab">Missing</div><span class="chip bad">✕ Flask</span><span class="chip bad">✕ Git</span><span class="chip bad">✕ REST APIs</span></div>
-                        <div class="card">
-                            <h3>Resume feedback</h3>
-                            <div class="fb"><i class="dot" style="background:var(--bad)"></i>No GitHub or portfolio link in contact section</div>
-                            <div class="fb"><i class="dot" style="background:var(--wn)"></i>2 project bullets lack results or numbers</div>
-                            <div class="fb"><i class="dot" style="background:var(--wn)"></i>Summary is generic, tailor it to the role</div>
-                            <div class="fb"><i class="dot" style="background:var(--ok)"></i>Clear headings and consistent formatting</div>
-                        </div>
+                        <div class="card"><h3>Section completeness</h3><div id="sectionDetails" class="item">Awaiting analysis.</div></div>
+                        <div class="card"><h3>Formatting and ATS check</h3><div id="atsDetails" class="item">Awaiting analysis.</div></div>
+                    </div>
+                    <div class="g2" style="margin-top:16px">
+                        <div class="card"><h3>Keyword reference</h3><div class="lab">Matched keywords</div><div id="matchedKeywords">—</div><div class="lab">Missing keywords</div><div id="missingKeywords">—</div><div class="lab">Additional relevant keywords</div><div id="extraKeywords">—</div></div>
+                        <div class="card"><h3>Resume feedback</h3><div id="resumeFeedback">Awaiting Gemini feedback.</div></div>
                     </div>
                 </section>
 
                 <section class="scr" id="gaps">
                     <h1>Skill gap analysis</h1>
-                    <p class="sub">Grouped by how well your resume supports each requirement.</p>
+                    <p class="sub">Skills identified in your resume compared with the requirements in the job description.</p>
                     <div class="g3">
-                        <div class="card col">
-                            <h3>Matched <span class="chip ok">2</span></h3>
-                            <div class="item"><b>Python</b><span>Found in Skills and 2 projects</span></div>
-                            <div class="item"><b>HTML</b><span>Found in Skills and 1 project</span></div>
-                        </div>
-                        <div class="card col">
-                            <h3>Needs stronger evidence <span class="chip wn">1</span></h3>
-                            <div class="item"><b>SQL</b><span>Listed in Skills only. Describe where you used it.</span></div>
-                        </div>
-                        <div class="card col">
-                            <h3>Missing <span class="chip bad">3</span></h3>
-                            <div class="item"><b>Flask</b><span>Learn: build a small to-do API</span></div>
-                            <div class="item"><b>Git</b><span>Learn: commit, branch, push a project</span></div>
-                            <div class="item"><b>REST APIs</b><span>Learn: design endpoints, test with Postman</span></div>
-                        </div>
+                        <div class="card col"><h3>Matched <span class="chip ok" id="matchedCount">0</span></h3><div id="matchedSkills">Awaiting analysis.</div></div>
+                        <div class="card col"><h3>Partial / weak evidence <span class="chip wn" id="partialCount">0</span></h3><div id="partialSkills">Awaiting analysis.</div></div>
+                        <div class="card col"><h3>Missing <span class="chip bad" id="missingCount">0</span></h3><div id="missingSkills">Awaiting analysis.</div></div>
                     </div>
-                    <p class="note">Learn a skill first, then add it to your resume. Never claim skills you do not have.</p>
+                    <p class="note">Gemini should only mark a skill as found when the resume provides evidence. Do not add skills you do not actually possess.</p>
                 </section>
 
                 <section class="scr" id="prep">
                     <h1>Placement preparation</h1>
-                    <p class="sub">Practice questions for Python Developer. Click a question for an answer outline.</p>
-                    <div class="g2">
-                        <div>
-                            <div class="lab">Technical questions</div>
-                            <div class="q"><em>Python</em><b>What is the difference between a list and a tuple?</b>
-                                <p>Outline: mutability, performance, when to use each, one example.</p>
-                            </div>
-                            <div class="q"><em>Flask</em><b>How does Flask handle a route and a request?</b>
-                                <p>Outline: decorators, request object, returning JSON, a short example.</p>
-                            </div>
-                            <div class="q"><em>Git</em><b>Explain the steps of a basic Git workflow.</b>
-                                <p>Outline: clone, branch, commit, push, pull request, merge.</p>
-                            </div>
-                            <div class="q"><em>SQL</em><b>What is the difference between INNER and LEFT JOIN?</b>
-                                <p>Outline: matching rows vs all left rows, small table example.</p>
-                            </div>
+                    <p class="sub" id="interviewSubtitle">Gemini will generate 4–6 interview questions based on your resume and the job description after resume analysis.</p>
+                    <div class="card col">
+                        <div class="row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                            <div><div class="lab">Personalized interview questions</div><p class="note" id="interviewStatus" aria-live="polite">Run resume analysis to generate your interview questions.</p></div>
+                            <button class="btn alt" id="retryInterview" type="button" disabled>Generate questions</button>
                         </div>
-                        <div>
-                            <div class="lab">HR questions</div>
-                            <div class="q"><em>HR</em><b>Tell me about a project you are proud of.</b>
-                                <p>Outline: problem, your role, tools, result, what you learned.</p>
-                            </div>
-                            <div class="q"><em>HR</em><b>Why do you want this internship?</b>
-                                <p>Outline: link role to your skills and learning goals.</p>
-                            </div>
-                            <div class="card" style="margin-top:14px">
-                                <h3>Revision topics</h3><span class="chip wn">REST basics</span><span class="chip wn">Flask routing</span><span class="chip wn">Git branching</span><span class="chip wn">SQL joins</span></div>
+                        <div id="interviewQuestions" class="col">
+                            <div class="item">Your 4–6 tailored questions will appear here.</div>
                         </div>
                     </div>
-                    <p class="note">Practice material only. Review answers for accuracy.</p>
+                    <p class="note">Questions and answer guidance are AI-generated practice material. Prepare answers using your actual experience; do not claim skills or work you do not have.</p>
                 </section>
 
                 <section class="scr" id="prog">
@@ -160,7 +113,8 @@
         </div>
     </div>
     <div class="load" id="ld">
-        <div class="sp"></div><b>Reading resume · extracting skills · matching job…</b></div>
+        <div class="sp"></div><b>Uploading resume to Gemini · analyzing job match…</b></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
     <script src="script.js"></script>
 </body>
 
